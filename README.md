@@ -31,3 +31,7 @@ Project for the LO02 course at UTT, Troyes.
 - [ ] Implement SpecialCard and Joker classes for the Tactic variant.
 - [ ] Implement the PlayStrategy interface and AIPlayer class.
 - [ ] Implement saveGame() and resumeGame() in the Game class. 
+
+Idée de cartes bonus :
+Miroir -> copies the last card placed by the opponent on their side
+Toujours un mais tu peux choisir la couleur
