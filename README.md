@@ -3,9 +3,9 @@ Project for the LO02 course at UTT, Troyes.
 
 ### Phase 1: The Foundation
 
-- [ ] Create Color and Combination enums.
-- [ ] Implement the abstract Card class.
-- [ ] Implement the ClanCard class (assigning color and value 1-9). 
+- [x] Create Color and Combination enums.
+- [x] Implement the abstract Card class.
+- [x] Implement the ClanCard class (assigning color and value 1-9). 
 
 ### Phase 2: Game Elements & Interactions
 
