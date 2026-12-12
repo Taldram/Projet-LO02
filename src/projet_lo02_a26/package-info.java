@@ -1,2 +1,2 @@
 /** Package principal du jeu Schotten Totten. */
-package projet.lo02.a26;
+package projet_lo02_a26;

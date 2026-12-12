@@ -1,2 +1,2 @@
 /** Vues console et graphique. */
-package projet.lo02.a26.view;
+package projet_lo02_a26.view;

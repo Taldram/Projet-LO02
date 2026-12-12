@@ -1,4 +1,4 @@
-package projet.lo02.a26.model;
+package projet_lo02_a26.model;
 
 /** Carte clan définie par une couleur et une valeur (1 à 9). */
 public class ClanCard extends Card {

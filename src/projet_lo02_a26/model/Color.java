@@ -1,4 +1,4 @@
-package projet.lo02.a26.model;
+package projet_lo02_a26.model;
 
 /** Couleurs des cartes Clan. */
 public enum Color {

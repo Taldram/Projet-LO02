@@ -1,4 +1,4 @@
-package projet.lo02.a26.model;
+package projet_lo02_a26.model;
 
 /** Combinaisons possibles sur une borne, de la plus faible à la plus forte. */
 public enum Combination {

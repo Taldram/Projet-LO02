@@ -1,4 +1,4 @@
-package projet.lo02.a26;
+package projet_lo02_a26;
 
 /** Point d'entrée de l'application. */
 public class Main {
