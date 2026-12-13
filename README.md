@@ -9,9 +9,9 @@ Project for the LO02 course at UTT, Troyes.
 
 ### Phase 2: Game Elements & Interactions
 
-- [ ] Implement the Deck class (generate 54 cards, shuffle(), draw(), isEmpty()).
-- [ ] Implement the Stone class data structure (array/list to hold up to 3 cards per player).
-- [ ] Implement the abstract Player and HumanPlayer classes (manage hand, drawCard(), playCard()).   
+- [x] Implement the Deck class (generate 54 cards, shuffle(), draw(), isEmpty()).
+- [x] Implement the Stone class data structure (array/list to hold up to 3 cards per player).
+- [x] Implement the abstract Player and HumanPlayer classes (manage hand, drawCard(), playCard()).   
 
 ### Phase 3: Core Game Logic
 
