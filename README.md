@@ -15,9 +15,9 @@ Project for the LO02 course at UTT, Troyes.
 
 ### Phase 3: Core Game Logic
 
-- [ ] Build the combination evaluation logic (Color-Run, Three of a Kind, Color, Run, Sum).
-- [ ] Implement isClaimableBy(player) in the Stone class using the combination logic.
-- [ ] Implement claim(player) in the Stone class. 
+- [x] Build the combination evaluation logic (Color-Run, Three of a Kind, Color, Run, Sum).
+- [x] Implement isClaimableBy(player) in the Stone class using the combination logic.
+- [x] Implement claim(player) in the Stone class. 
 
 ### Phase 4: Game Controller (Command Line)
 

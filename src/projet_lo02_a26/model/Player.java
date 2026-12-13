@@ -48,6 +48,18 @@ public abstract class Player {
     }
 
     /**
+     * Tente de revendiquer une borne.
+     * @param stone borne cible
+     * @return true si la borne est remportée
+     */
+    public boolean claim(Stone stone) {
+        if (stone != null) {
+            return stone.claim(this);
+        }
+        return false;
+    }
+
+    /**
      * @param opponent adversaire
      * @return true si le joueur peut jouer une carte Tactique
      */

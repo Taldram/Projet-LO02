@@ -1,6 +1,7 @@
 package projet_lo02_a26.model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -48,6 +49,142 @@ public class Stone {
         }
 
         return true;
+    }
+
+    /**
+     * Évalue la combinaison d'une liste de cartes.
+     * @param cards cartes posées d'un côté de la borne
+     * @return la combinaison correspondante
+     */
+    public Combination evaluateCombination(List<Card> cards) {
+        if (blindManBluffActive || cards == null || cards.isEmpty()) {
+            return Combination.SUM;
+        }
+
+        List<Integer> values = new ArrayList<>();
+        Color firstColor = ((ClanCard) cards.get(0)).getColor();
+        int firstValue = ((ClanCard) cards.get(0)).getValue();
+
+        boolean sameColor = true;
+        boolean sameValue = true;
+
+        //ici c'est pour couleur ou valeur identique
+        for (Card card : cards) {
+            ClanCard clanCard = (ClanCard) card;
+            values.add(clanCard.getValue());
+
+            if (clanCard.getColor() != firstColor) {
+                sameColor = false;
+            }
+            if (clanCard.getValue() != firstValue) {
+                sameValue = false;
+            }
+        }
+
+        //ici on les trie pour vérifier si c'est une suite
+        Collections.sort(values);
+        boolean isRun = true;
+        for (int i = 0; i < values.size() - 1; i++) {
+            if (values.get(i + 1) != values.get(i) + 1) {
+                isRun = false;
+                break;
+            }
+        }
+
+        //là on renvoie la meilleur combinaison possible
+        if (sameColor && isRun) {
+            return Combination.COLOR_RUN;
+        }
+        if (sameValue) {
+            return Combination.THREE_OF_A_KIND;
+        }
+        if (sameColor) {
+            return Combination.COLOR;
+        }
+        if (isRun) {
+            return Combination.RUN;
+        }
+        return Combination.SUM;
+    }
+
+
+    /**
+     * Calcule la somme des valeurs d'une liste de cartes.
+     * @param cards cartes à additionner
+     * @return somme totale
+     */
+    public int calculateSum(List<Card> cards) {
+        int sum = 0;
+        if (cards == null) {
+            return 0;
+        }
+        for (Card card : cards) {
+            ClanCard clanCard = (ClanCard) card;
+            sum += clanCard.getValue();
+        }
+        return sum;
+    }
+
+    /**
+     * Vérifie si un joueur peut revendiquer la borne.
+     * @param player joueur qui tente la revendication
+     * @return true si le joueur gagne la borne
+     */
+    public boolean isClaimableBy(Player player) {
+        if (player == null || owner != null) {
+            return false;
+        }
+
+        List<Card> playerCards = cardsByPlayer.getOrDefault(player, new ArrayList<>());
+        if (playerCards.size() < maxCardsPerSide) {
+            return false;
+        }
+
+        Player otherPlayer = null;
+        for (Player p : cardsByPlayer.keySet()) {
+            if (!p.equals(player)) {
+                otherPlayer = p;
+                break;
+            }
+        }
+
+        if (otherPlayer == null) {
+            return false;
+        }
+
+        List<Card> otherPlayerCards = cardsByPlayer.getOrDefault(otherPlayer, new ArrayList<>());
+        if (otherPlayerCards.size() < maxCardsPerSide) {
+            return false;
+        }
+
+        Combination playerCombo = evaluateCombination(playerCards);
+        Combination otherCombo = evaluateCombination(otherPlayerCards);
+
+        if (playerCombo.ordinal() != otherCombo.ordinal()) {
+            return playerCombo.ordinal() > otherCombo.ordinal();
+        }
+
+        int playerSum = calculateSum(playerCards);
+        int otherSum = calculateSum(otherPlayerCards);
+        //si égalité de combinaison
+        if (playerSum != otherSum) {
+            return playerSum > otherSum;
+        }
+        //si égalité parfaite
+        return player.equals(firstCompleter);
+    }
+
+    /**
+     * Revendique la borne pour un joueur si c'est autorisé.
+     * @param player joueur qui revendique
+     * @return true si la borne est remportée
+     */
+    public boolean claim(Player player) {
+        if (isClaimableBy(player)) {
+            owner = player;
+            return true;
+        }
+        return false;
     }
 
     /** @return numéro de la borne */
