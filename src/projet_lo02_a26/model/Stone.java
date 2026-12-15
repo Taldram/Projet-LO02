@@ -157,6 +157,9 @@ public class Stone {
             return false;
         }
 
+        //Je crois qu'il y a une histoire comme quoi le joueur qui n'a posé que 2 cartes
+        //a le droit d'en poser une 3e si sa combinaison actuelle est suceptible d'être gagnante
+
         Combination playerCombo = evaluateCombination(playerCards);
         Combination otherCombo = evaluateCombination(otherPlayerCards);
 
@@ -223,5 +226,18 @@ public class Stone {
     /** @return premier joueur à avoir complété son côté, ou null */
     public Player getFirstCompleter() {
         return firstCompleter;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Stone ").append(id);
+        sb.append(" [Owner: ").append(owner != null ? "Player " + owner.getRole() : "None").append("] -> ");
+
+        for (Map.Entry<Player, List<Card>> entry : cardsByPlayer.entrySet()) {
+            sb.append("Player ").append(entry.getKey().getRole())
+                    .append(": ").append(entry.getValue()).append(" | ");
+        }
+        return sb.toString();
     }
 }

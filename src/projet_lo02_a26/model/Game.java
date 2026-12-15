@@ -61,10 +61,18 @@ public final class Game {
         clanDeck.shuffle();
         tacticDeck = new Deck(new ArrayList<>());
 
-        // Distribue 6 cartes Clan à chaque joueur
-        for (int i = 0; i < 6; i++) {
-            player1.drawCard(clanDeck);
-            player2.drawCard(clanDeck);
+        if (isExtension) {
+            tacticDeck.shuffle();
+            for (int i = 0; i < 7; i++) {
+                player1.drawCard(clanDeck);
+                player2.drawCard(clanDeck);
+            }
+        } else {
+            // Distribue 6 cartes Clan à chaque joueur
+            for (int i = 0; i < 6; i++) {
+                player1.drawCard(clanDeck);
+                player2.drawCard(clanDeck);
+            }
         }
     }
 
@@ -117,5 +125,77 @@ public final class Game {
     /** @param extension active ou désactive les extensions */
     public void setExtension(boolean extension) {
         isExtension = extension;
+    }
+
+    public Player checkWinner() {
+        if (players.size() < 2 || stones.size() < 9) {
+            return null;
+        }
+
+        Player player1 = players.get(0);
+        Player player2 = players.get(1);
+
+        int total1 = 0;
+        int total2 = 0;
+        int streak1 = 0;
+        int streak2 = 0;
+
+        for (int i = 0; i <= 8; i++) {
+            Player owner = stones.get(i).getOwner();
+
+            if (owner == null) {
+                streak1 =0;
+                streak2 =0;
+            } else if (owner == player1) {
+                total1++;
+                streak1++;
+                streak2 = 0;
+                if (total1 >= 5 || streak1 >= 3) {
+                    return player1;
+                }
+            } else if (owner == player2) {
+                total2++;
+                streak2++;
+                streak1 = 0;
+                if (total2 >= 5 || streak2 >= 3) {
+                    return player2;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public boolean isGameOver() {
+        return (checkWinner() != null);
+    }
+
+    public void nextTurn() {
+        if (isGameOver()) {
+            return;
+        }
+        Player thisPlayer = getCurrentPlayer();
+        System.out.println("--- Turn " + (turnNumber + 1) + " | Player " + thisPlayer.getRole() + " ---");
+            
+        //We want to display the current state of the stones
+        System.out.println("Here is the current state of the stones.");
+        for (int i = 0; i <= 8; i++) {
+            System.out.println(stones.get(i).toString()) ;
+        }
+
+        //Actual gameplay is handled by the playTurn function since it's different for humans and AI
+        thisPlayer.playTurn(this);
+
+        turnNumber++;
+
+    }
+
+    public void playGame() {
+        while (!isGameOver()) {
+            nextTurn();
+        }
+
+        Player winner = checkWinner();
+        System.out.println("Game over ! Winner is Player " + winner.getRole());
     }
 }

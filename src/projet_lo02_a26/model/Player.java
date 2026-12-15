@@ -70,6 +70,8 @@ public abstract class Player {
         return this.tacticsPlayedCount <= opponent.tacticsPlayedCount;
     }
 
+    //return this.tacticsPlayedCount <= opponent.tacticsPlayedCount + 1; ???
+
     /** @return copie de la main du joueur */
     public List<Card> getHand() {
         return new ArrayList<>(hand);
@@ -89,4 +91,6 @@ public abstract class Player {
     public int getTacticsPlayedCount() {
         return tacticsPlayedCount;
     }
+
+    public void playTurn(Game game) {}
 }
