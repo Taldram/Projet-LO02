@@ -23,8 +23,8 @@ Project for the LO02 course at UTT, Troyes.
 
 - [x] Implement the Game class as a Singleton (getInstance()).
 - [x] Create startGame() to initialize 9 Stones and 2 Players.
-- [ ] Build the command-line game loop in nextTurn().
-- [ ] Implement isGameOver() (triggered by 3 adjacent stones or 5 total stones).
+- [x] Build the command-line game loop in nextTurn().
+- [x] Implement isGameOver() (triggered by 3 adjacent stones or 5 total stones).
 
 ### Phase 5: Advanced Features
 
