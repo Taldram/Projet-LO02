@@ -1,12 +1,16 @@
 package projet_lo02_a26.model;
+import projet_lo02_a26.model.strategy.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
+
 
 /** Représente une partie de Schotten Totten (Singleton). */
 public final class Game {
 
     private static Game instance;
+    private static final Scanner SCANNER = new Scanner(System.in);
 
     private boolean isExtension;
     private int turnNumber;
@@ -34,7 +38,35 @@ public final class Game {
 
     /** Démarre une partie par défaut avec deux joueurs humains. */
     public void startGame() {
-        startGame(new HumanPlayer(1), new HumanPlayer(2));
+
+        boolean choice = false;
+        int gamemode = 0;
+        //Choix du type de jeu
+        while (!choice) {
+            System.out.println("Pick the gamemode : 1. Human vs Human  2. Human vs Computer ");
+            System.out.println();
+            gamemode = SCANNER.nextInt();
+
+            if (gamemode != 1 && gamemode != 2 ) {
+                System.out.println("Invalid gamemode. Try again.");
+            } else  {
+                choice = true;
+            }
+        }
+
+        //Instanciation des joueurs
+        Player player1 = new HumanPlayer(1);
+        Player player2 = null;
+
+        if (gamemode == 1) {
+            player2 = new HumanPlayer(2);
+        } else if (gamemode == 2) {
+            player2 = new AIPlayer(2, new RandomStrategy());
+        }
+        //Il faudra ajouter un choix de strategy pour le AIPlayer
+
+
+        startGame(player1, player2);
     }
 
     /**
@@ -176,12 +208,6 @@ public final class Game {
         }
         Player thisPlayer = getCurrentPlayer();
         System.out.println("--- Turn " + (turnNumber + 1) + " | Player " + thisPlayer.getRole() + " ---");
-            
-        //We want to display the current state of the stones
-        System.out.println("Here is the current state of the stones.");
-        for (int i = 0; i <= 8; i++) {
-            System.out.println(stones.get(i).toString()) ;
-        }
 
         //Actual gameplay is handled by the playTurn function since it's different for humans and AI
         thisPlayer.playTurn(this);

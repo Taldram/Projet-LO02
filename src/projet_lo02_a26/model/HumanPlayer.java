@@ -1,6 +1,5 @@
 package projet_lo02_a26.model;
 
-import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.List;
 
@@ -20,6 +19,12 @@ public class HumanPlayer extends Player {
     public void playTurn(Game game) {
         List<Card> hand = this.getHand();
         List<Stone> stones = game.getStones();
+
+        //Displaying the current state of the stones
+        System.out.println("Here is the current state of the stones.");
+        for (int i = 0; i <= 8; i++) {
+            System.out.println(stones.get(i).toString()) ;
+        }
 
         //Displaying the hand with indices
         System.out.println("Here is your hand !");
@@ -59,7 +64,7 @@ public class HumanPlayer extends Player {
         }
 
         //Draw a card
-        if (!game.getStones().isEmpty()){
+        if (!game.getClanDeck().isEmpty()){
             this.drawCard(game.getClanDeck());
         }
     }
