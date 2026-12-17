@@ -1,34 +1,94 @@
-# Projet-LO02
-Project for the LO02 course at UTT, Troyes.
+# Schotten Totten (CLI) — LO02
 
-### Phase 1: The Foundation
+A Java console implementation of **Schotten Totten**, supporting both the classic rules and the **Tactic Extension**, Human vs. Human or Human vs. AI gameplay, and game save/resume via Java Serialization.
 
-- [x] Create Color and Combination enums.
-- [x] Implement the abstract Card class.
-- [x] Implement the ClanCard class (assigning color and value 1-9). 
+---
 
-### Phase 2: Game Elements & Interactions
+## Prerequisites
 
-- [x] Implement the Deck class (generate 54 cards, shuffle(), draw(), isEmpty()).
-- [x] Implement the Stone class data structure (array/list to hold up to 3 cards per player).
-- [x] Implement the abstract Player and HumanPlayer classes (manage hand, drawCard(), playCard()).   
+* **Java 21** (or compatible JDK with pattern matching for `instanceof`)
+* **IntelliJ IDEA** or standard `javac` / `java` CLI
 
-### Phase 3: Core Game Logic
+---
 
-- [x] Build the combination evaluation logic (Color-Run, Three of a Kind, Color, Run, Sum).
-- [x] Implement isClaimableBy(player) in the Stone class using the combination logic.
-- [x] Implement claim(player) in the Stone class. 
+## Running the Game
 
-### Phase 4: Game Controller (Command Line)
+### From IntelliJ IDEA
+1. Open the project in IntelliJ IDEA.
+2. Run `projet_lo02_a26.Main`.
 
-- [x] Implement the Game class as a Singleton (getInstance()).
-- [x] Create startGame() to initialize 9 Stones and 2 Players.
-- [x] Build the command-line game loop in nextTurn().
-- [x] Implement isGameOver() (triggered by 3 adjacent stones or 5 total stones).
+### From the Terminal
+From the root of the project:
 
-### Phase 5: Advanced Features
+    # Compile
+    javac -d out/production/Projet-LO02 $(find src -name "*.java")
 
-- [x] Implement SpecialCard and Joker classes for the Tactic variant.
-- [x] Implement the PlayStrategy interface and AIPlayer class.
-- [x] Implement saveGame() and resumeGame() in the Game class. 
+    # Run
+    java -cp out/production/Projet-LO02 projet_lo02_a26.Main
 
+---
+
+## Startup Menus
+
+When you launch the program, you will be guided through the following prompts:
+
+1. **New Game or Resume**
+   * `1` — Start a new game
+   * `2` — Resume a previously saved game from `save.ser` *(if no save file is found, a new game starts automatically)*
+2. **Game Mode** *(New Game only)*
+   * `1` — Human vs. Human
+   * `2` — Human vs. Computer (AI)
+3. **Rules / Extension** *(New Game only)*
+   * `1` — Without the Tactic Extension (6-card hands, Clan deck only)
+   * `2` — With the Tactic Extension (7-card hands, Clan & Tactic decks)
+
+---
+
+## How to Play a Turn
+
+At the start of your turn, the console displays:
+* The current state of **Stones 1–9**, showing any owner and cards placed by each player.
+* Your current **hand**, with each card labeled by its index (`0` to `hand size - 1`).
+
+### Playing a Card
+1. **Select a card** by entering its index in your hand (`0` – `6`).
+   * **Save & Quit:** Enter `-1` at the card selection prompt to save the current state to `save.ser` and exit.
+2. **Select a stone** (`1` – `9`).
+   * *Note: `Ruses` cards resolve immediately and do not ask for a target stone up front.*
+3. **Resolve Tactic effects** (if applicable):
+   * **Elite Troops** (`Joker`, `Spy`, `ShieldBearer`, `Scout`): follow the prompts to choose a color (`GREEN`, `BLUE`, `RED`, `YELLOW`, `PURPLE`, `TAN`) and/or value.
+   * **Combat Modes** (`BlindMansBluff`, `MudFight`): apply directly to the stone you played them on.
+   * **Ruses** (`Banshee`, `Traiter`, `Strategist`, `Recruiter`): follow the prompts to pick a valid stone, card, or keep/discard action.
+4. **Claiming Stones:** After your move is played, the game automatically checks and claims any stones you have won.
+5. **Drawing a Card:**
+   * In classic mode, you automatically draw from the Clan deck.
+   * With the Tactic Extension enabled, choose which deck to draw from: `1` (Clan Deck) or `2` (Tactic Deck).
+
+---
+
+## Tactic Rules Reminder
+
+* You **cannot** play a Tactic card if you have already played more Tactic cards than your opponent (`tacticsPlayedCount <= opponent.tacticsPlayedCount`).
+* If you try to play a Tactic card while ahead in tactics played, the console will warn you and ask you to choose another card.
+* Included Tactic cards:
+  * **Elite Troops:** 2× `Joker`, `Spy`, `ShieldBearer`, `Scout` *(custom: always value `1`, chosen color)*
+  * **Combat Modes:** `BlindMansBluff`, `MudFight`
+  * **Ruses:** `Banshee`, `Traiter`, `Strategist`, `Recruiter`
+  * **Custom:** `Mirror`
+
+---
+
+## Winning the Game
+
+The first player to claim either:
+* **5 stones total**, or
+* **3 adjacent stones**
+
+wins the game immediately.
+
+---
+
+## Save & Resume
+
+* Typing `-1` when choosing a card during a human player's turn serializes the current `Game` instance to `save.ser` and exits.
+* Launching the game again and choosing `2. Resume Saved Game` restores the exact turn number, players, hands, stones, decks, discard pile, and active rules.
