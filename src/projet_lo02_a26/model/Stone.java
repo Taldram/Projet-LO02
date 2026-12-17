@@ -7,13 +7,16 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.io.Serializable;
 
 /** Représente une borne. */
-public class Stone {
+public class Stone implements Serializable{
 
     private int id;
     private int maxCardsPerSide = 3;
     private boolean blindManBluffActive = false;
+
+    private static final long serialVersionUID = 1L;
 
     private Player owner = null;
     private Player firstCompleter = null;

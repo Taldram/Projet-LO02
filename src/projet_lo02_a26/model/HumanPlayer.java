@@ -42,6 +42,11 @@ public class HumanPlayer extends Player {
             System.out.println("Pick the card to play by indicating its index in your hand (0 - " + (hand.size() - 1) + ") : ");
             int indexHand = SCANNER.nextInt();
 
+            if (indexHand == -1) {
+                game.saveGame("save.ser");
+                System.exit(0);
+            }
+
             if (indexHand < 0 || indexHand >= hand.size()) {
                 System.out.println("Invalid index. Try again.");
                 continue;

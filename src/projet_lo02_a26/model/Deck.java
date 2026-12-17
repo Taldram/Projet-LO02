@@ -3,11 +3,14 @@ package projet_lo02_a26.model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.io.Serializable;
 
 /** Pioche de cartes. */
-public class Deck {
+public class Deck implements Serializable{
 
     private List<Card> cards;
+
+    private static final long serialVersionUID = 1L;
 
     /** Crée une pioche contenant les 54 cartes Clan. */
     public Deck() {

@@ -2,9 +2,10 @@ package projet_lo02_a26.model.strategy;
 
 import projet_lo02_a26.model.*;
 
+import java.io.Serializable;
 import java.util.List;
 
-public interface PlayStrategy {
+public interface PlayStrategy extends Serializable {
 
     Card chooseCardToPlay(AIPlayer player, Game game);
 

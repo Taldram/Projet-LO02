@@ -3,14 +3,17 @@ import projet_lo02_a26.model.tactics.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.io.Serializable;
 
 /** Représente un joueur (humain ou IA). */
-public abstract class Player {
+public abstract class Player implements Serializable{
 
     private int role;
     private int score;
     private int tacticsPlayedCount;
     private List<Card> hand;
+
+    private static final long serialVersionUID = 1L;
 
     /** @param role identifiant du joueur */
     public Player(int role) {

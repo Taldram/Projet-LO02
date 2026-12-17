@@ -5,15 +5,17 @@ import projet_lo02_a26.model.tactics.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-
+import java.io.*;
 
 /** Représente une partie de Schotten Totten (Singleton). */
-public final class Game {
+public final class Game implements Serializable{
 
     private static Game instance;
     private static final Scanner SCANNER = new Scanner(System.in);
     private List<Card> discardPile = new ArrayList<>();
     private Card lastPlayedCard;
+
+    private static final long serialVersionUID = 1L;
 
     private boolean isExtension;
     private int turnNumber;
@@ -285,4 +287,35 @@ public final class Game {
     public void setLastPlayedCard(Card lastPlayedCard) {
         this.lastPlayedCard = lastPlayedCard;
     }
+
+    /**
+     * Saves the current game state to a binary file.
+     * @param filePath path to the save file (e.g., "save.ser")
+     */
+    public void saveGame(String filePath) {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filePath))) {
+            oos.writeObject(this);
+            System.out.println("Game saved successfully to " + filePath);
+        } catch (IOException e) {
+            System.out.println("Failed to save game: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Loads a saved game state from a binary file and updates the Singleton instance.
+     * @param filePath path to the save file (e.g., "save.ser")
+     * @return the loaded Game, or null if loading failed
+     */
+    public static Game loadGame(String filePath) {
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filePath))) {
+            Game loadedGame = (Game) ois.readObject();
+            instance = loadedGame; // Keep the Singleton in sync!
+            System.out.println("Game loaded successfully from " + filePath);
+            return loadedGame;
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Failed to load game: " + e.getMessage());
+            return null;
+        }
+    }
+
 }
