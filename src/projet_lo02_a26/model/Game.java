@@ -1,5 +1,6 @@
 package projet_lo02_a26.model;
 import projet_lo02_a26.model.strategy.*;
+import projet_lo02_a26.model.tactics.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +12,8 @@ public final class Game {
 
     private static Game instance;
     private static final Scanner SCANNER = new Scanner(System.in);
+    private List<Card> discardPile = new ArrayList<>();
+    private Card lastPlayedCard;
 
     private boolean isExtension;
     private int turnNumber;
@@ -93,7 +96,53 @@ public final class Game {
         clanDeck.shuffle();
         tacticDeck = new Deck(new ArrayList<>());
 
+        //Checks if player wants the extension
+        boolean choice = false;
+        int ext = 0;
+        while (!choice) {
+            System.out.println("Pick the rules : 1. Without the Tactic Extension  2. With the Tactic Extension ");
+            System.out.println();
+            ext = SCANNER.nextInt();
+
+            if (ext != 1 && ext != 2 ) {
+                System.out.println("Invalid input. Try again.");
+            } else  {
+                choice = true;
+            }
+        }
+
+        if (ext == 1) {
+            isExtension = false;
+        } else {
+            isExtension = true;
+        }
+
         if (isExtension) {
+            //Instanciation of all the cards
+            List<Card> tacticCards = new ArrayList<>();
+
+            // Elite Troops with 2 jokers as per the rules
+            tacticCards.add(new Joker());
+            tacticCards.add(new Joker());
+            tacticCards.add(new Spy());
+            tacticCards.add(new ShieldBearer());
+
+            // Combat Modes
+            tacticCards.add(new BlindMansBluff());
+            tacticCards.add(new MudFight());
+
+            // Ruses
+            tacticCards.add(new Banshee());
+            tacticCards.add(new Traiter());
+            tacticCards.add(new Strategist());
+            tacticCards.add(new Recruiter());
+
+            // Custom Extension Cards
+            tacticCards.add(new Mirror());
+            tacticCards.add(new Scout());
+
+            tacticDeck = new Deck(tacticCards);
+
             tacticDeck.shuffle();
             for (int i = 0; i < 7; i++) {
                 player1.drawCard(clanDeck);
@@ -223,5 +272,17 @@ public final class Game {
 
         Player winner = checkWinner();
         System.out.println("Game over ! Winner is Player " + winner.getRole());
+    }
+
+    public List<Card> getDiscardPile() {
+        return discardPile;
+    }
+
+    public Card getLastPlayedCard() {
+        return lastPlayedCard;
+    }
+
+    public void setLastPlayedCard(Card lastPlayedCard) {
+        this.lastPlayedCard = lastPlayedCard;
     }
 }

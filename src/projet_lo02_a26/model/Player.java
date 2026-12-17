@@ -1,4 +1,5 @@
 package projet_lo02_a26.model;
+import projet_lo02_a26.model.tactics.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,16 +37,50 @@ public abstract class Player {
      * @param stone borne cible
      * @return true si la carte a bien été posée
      */
-    public boolean playCard(Card card, Stone stone) {
-        if (card != null && stone != null && hand.contains(card)) {
-            boolean success = stone.addCard(card, this);
-            if (success) {
+    public boolean playCard(Card card, Stone stone, Game game) {
+        if (card == null || !hand.contains(card)) {
+            return false;
+        }
+
+        Player opponent = game.getOpponent();
+
+        //Handle SpecialCard (Tactic cards)
+        if (card instanceof SpecialCard specialCard) {
+            if (!canPlayTactic(opponent)) {
+                return false;
+            }
+
+            // Ruses don't go on a stone—they resolve immediately and discard themselves
+            if (specialCard instanceof Ruses ruse) {
                 hand.remove(card);
+                ruse.applyEffect(game, this);
+                tacticsPlayedCount++;
                 return true;
             }
+
+            // EliteTroops & CombatModes must be placed on a valid stone
+            if (stone == null || !stone.addCard(card, this)) {
+                return false;
+            }
+
+            hand.remove(card);
+            if (specialCard instanceof CombatModes combat) {
+                combat.setTargetStone(stone);
+            }
+            specialCard.applyEffect(game, this);
+            tacticsPlayedCount++;
+            return true;
         }
+
+        //Handle normal ClanCard
+        if (stone != null && stone.addCard(card, this)) {
+            hand.remove(card);
+            return true;
+        }
+
         return false;
     }
+
 
     /**
      * Tente de revendiquer une borne.
@@ -70,8 +105,6 @@ public abstract class Player {
         return this.tacticsPlayedCount <= opponent.tacticsPlayedCount;
     }
 
-    //return this.tacticsPlayedCount <= opponent.tacticsPlayedCount + 1; ???
-
     /** @return copie de la main du joueur */
     public List<Card> getHand() {
         return new ArrayList<>(hand);
@@ -92,5 +125,27 @@ public abstract class Player {
         return tacticsPlayedCount;
     }
 
+    //Exposes the situation and lets the player play cards, claim stones and draw
     public void playTurn(Game game) {}
+
+    //Tactic Cards methods
+
+    //Lets the player choose a color for their EliteTroops card
+    public abstract Color chooseColor();
+
+    //Lets the player choose a value for their EliteTroops card
+    public abstract int chooseValue (int[] allowedValues);
+
+    //Lets the player choose a stone for their Ruses card
+    public abstract Stone chooseStoneFromList(List<Stone> validStones);
+
+    //Lets the player choose a card from their opponents cards (placed on a stone)
+    public abstract Card chooseCardFromList(List<Card> validCards);
+
+    //Lets the player choose between discarding and moving a card for the Strategist Tactic Card
+    public abstract boolean chooseKeepOrDiscard();
+
+    //Lets the player choose decks for the Recruiter Tactic Card
+    public abstract Deck chooseDeckToDraw(Game game);
+
 }

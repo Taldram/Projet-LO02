@@ -1,5 +1,7 @@
 package projet_lo02_a26.model;
 
+import projet_lo02_a26.model.tactics.EliteTroops;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -51,6 +53,25 @@ public class Stone {
         return true;
     }
 
+    private int getCardValue(Card card) {
+        if (card instanceof ClanCard clanCard) {
+            return clanCard.getValue();
+        } else if (card instanceof EliteTroops eliteCard) {
+            return eliteCard.getChosenValue();
+        }
+        return 0;
+    }
+
+    private Color getCardColor(Card card) {
+        if (card instanceof ClanCard clanCard) {
+            return clanCard.getColor();
+        } else if (card instanceof EliteTroops eliteCard) {
+            return eliteCard.getChosenColor();
+        }
+        return null;
+    }
+
+
     /**
      * Évalue la combinaison d'une liste de cartes.
      * @param cards cartes posées d'un côté de la borne
@@ -62,26 +83,25 @@ public class Stone {
         }
 
         List<Integer> values = new ArrayList<>();
-        Color firstColor = ((ClanCard) cards.get(0)).getColor();
-        int firstValue = ((ClanCard) cards.get(0)).getValue();
+        Color firstColor = getCardColor(cards.get(0));
+        int firstValue = getCardValue(cards.get(0));
 
         boolean sameColor = true;
         boolean sameValue = true;
 
-        //ici c'est pour couleur ou valeur identique
         for (Card card : cards) {
-            ClanCard clanCard = (ClanCard) card;
-            values.add(clanCard.getValue());
+            int val = getCardValue(card);
+            Color col = getCardColor(card);
+            values.add(val);
 
-            if (clanCard.getColor() != firstColor) {
+            if (col == null || col != firstColor) {
                 sameColor = false;
             }
-            if (clanCard.getValue() != firstValue) {
+            if (val != firstValue) {
                 sameValue = false;
             }
         }
 
-        //ici on les trie pour vérifier si c'est une suite
         Collections.sort(values);
         boolean isRun = true;
         for (int i = 0; i < values.size() - 1; i++) {
@@ -91,7 +111,6 @@ public class Stone {
             }
         }
 
-        //là on renvoie la meilleur combinaison possible
         if (sameColor && isRun) {
             return Combination.COLOR_RUN;
         }
@@ -107,23 +126,17 @@ public class Stone {
         return Combination.SUM;
     }
 
-
-    /**
-     * Calcule la somme des valeurs d'une liste de cartes.
-     * @param cards cartes à additionner
-     * @return somme totale
-     */
     public int calculateSum(List<Card> cards) {
         int sum = 0;
         if (cards == null) {
             return 0;
         }
         for (Card card : cards) {
-            ClanCard clanCard = (ClanCard) card;
-            sum += clanCard.getValue();
+            sum += getCardValue(card);
         }
         return sum;
     }
+
 
     /**
      * Vérifie si un joueur peut revendiquer la borne.
@@ -218,10 +231,14 @@ public class Stone {
         return maxCardsPerSide;
     }
 
-    /** @return true si BlindMan est actif sur la borne */
     public boolean isBlindManBluffActive() {
         return blindManBluffActive;
     }
+
+    public void setBlindManBluffActive(boolean blindManBluffActive) {
+        this.blindManBluffActive = blindManBluffActive;
+    }
+
 
     /** @return premier joueur à avoir complété son côté, ou null */
     public Player getFirstCompleter() {
@@ -240,4 +257,28 @@ public class Stone {
         }
         return sb.toString();
     }
+
+    public void setMaxCardsPerSide(int maxCardsPerSide) {
+        this.maxCardsPerSide = maxCardsPerSide;
+    }
+
+    public boolean removeCard(Player player, Card card) {
+        if (player == null || card == null || this.isClaimed()) {
+            return false;
+        }
+
+        List<Card> playerCards = cardsByPlayer.get(player);
+        if (playerCards == null) {
+            return false;
+        }
+
+        boolean removed = playerCards.remove(card);
+        if (removed && playerCards.isEmpty()) {
+            cardsByPlayer.remove(player);
+        }
+        return removed;
+    }
+
+
+
 }
