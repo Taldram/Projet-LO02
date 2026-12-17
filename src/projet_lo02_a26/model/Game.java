@@ -49,7 +49,6 @@ public final class Game implements Serializable{
         //Choix du type de jeu
         while (!choice) {
             System.out.println("Pick the gamemode : 1. Human vs Human  2. Human vs Computer ");
-            System.out.println();
             gamemode = SCANNER.nextInt();
 
             if (gamemode != 1 && gamemode != 2 ) {
@@ -66,11 +65,17 @@ public final class Game implements Serializable{
         if (gamemode == 1) {
             player2 = new HumanPlayer(2);
         } else if (gamemode == 2) {
-            player2 = new AIPlayer(2, new RandomStrategy());
+            int diff = 0;
+            while (diff != 1 && diff != 2) {
+                System.out.println("Pick Computer difficulty : 1. Random  2. Smart");
+                diff = SCANNER.nextInt();
+                if (diff != 1 && diff != 2) {
+                    System.out.println("Invalid choice. Try again.");
+                }
+            }
+            PlayStrategy strategy = (diff == 1) ? new RandomStrategy() : new SmartStrategy();
+            player2 = new AIPlayer(2, strategy);
         }
-        //Il faudra ajouter un choix de strategy pour le AIPlayer
-
-
         startGame(player1, player2);
     }
 
@@ -103,7 +108,6 @@ public final class Game implements Serializable{
         int ext = 0;
         while (!choice) {
             System.out.println("Pick the rules : 1. Without the Tactic Extension  2. With the Tactic Extension ");
-            System.out.println();
             ext = SCANNER.nextInt();
 
             if (ext != 1 && ext != 2 ) {

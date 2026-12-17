@@ -7,6 +7,9 @@ import java.util.List;
 
 public class RandomStrategy implements PlayStrategy {
 
+    private static final long serialVersionUID = 1L;
+
+
     @Override
     public Card chooseCardToPlay(AIPlayer player, Game game) {
         if (player.getHand().isEmpty()) {

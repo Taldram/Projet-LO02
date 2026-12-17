@@ -38,7 +38,10 @@ When you launch the program, you will be guided through the following prompts:
 2. **Game Mode** *(New Game only)*
    * `1` — Human vs. Human
    * `2` — Human vs. Computer (AI)
-3. **Rules / Extension** *(New Game only)*
+3. **Computer Strategy** *(New Game only)*
+   * `1` — Random
+   * `2` — Smart
+4. **Rules / Extension** *(New Game only)*
    * `1` — Without the Tactic Extension (6-card hands, Clan deck only)
    * `2` — With the Tactic Extension (7-card hands, Clan & Tactic decks)
 

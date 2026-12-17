@@ -13,7 +13,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         Game game = null;
 
-        System.out.println("1. New Game  2. Resume Saved Game \nType '-1' when asked an index of your hand to save the game and quit.2");
+        System.out.println("1. New Game  2. Resume Saved Game \nType '-1' when asked an index of your hand to save the game and quit.");
         int choice = scanner.nextInt();
 
         if (choice == 2) {
